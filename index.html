@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL - AGENT L</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Orbitron:wght@400;700&display=swap');
+
+        :root {
+            --fed-green: #00ff41;
+            --fed-blue: #00d4ff;
+            --danger-red: #ff0000;
+            --warning-orange: #ffaa00;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: var(--fed-green);
+            font-family: 'Courier Prime', monospace;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle, #0a1a0a 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* --- شاشة التمويه --- */
+        #fake-site {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #222;
+        }
+
+        /* --- شاشة الاختراق --- */
+        #hacker-screen {
+            display: none;
+            padding: 40px;
+            font-size: 16px;
+            height: 100vh;
+            background: #000;
+            color: var(--fed-green);
+            text-shadow: 0 0 5px var(--fed-green);
+        }
+
+        /* --- الواجهة الفيدرالية --- */
+        #federal-interface {
+            display: none;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 40px auto;
+            border: 2px solid var(--fed-green);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+            background: rgba(0, 5, 0, 0.95);
+            position: relative;
+        }
+
+        .header-top {
+            border-bottom: 4px double var(--fed-green);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .header-top h1 { font-family: 'Orbitron', sans-serif; letter-spacing: 5px; margin: 0; }
+
+        .secret-stamp {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            border: 4px solid var(--danger-red);
+            color: var(--danger-red);
+            padding: 10px 20px;
+            transform: rotate(15deg);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .folder-item {
+            border: 1px solid var(--fed-green);
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(0, 255, 65, 0.05);
+            font-weight: bold;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .folder-item:hover {
+            background: var(--fed-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--fed-green);
+        }
+
+        .folder-danger { border-color: var(--danger-red); color: var(--danger-red); }
+        .folder-special { border-color: var(--fed-blue); color: var(--fed-blue); }
+
+        .content-display {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            border: 1px dashed var(--fed-green);
+            background: rgba(0, 20, 0, 0.8);
+            line-height: 1.8;
+            animation: fadeIn 0.5s;
+        }
+
+        .highlight { color: var(--fed-blue); font-weight: bold; }
+        .warning { color: var(--warning-orange); font-weight: bold; }
+        .danger { color: var(--danger-red); font-weight: bold; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="fake-site">
+        <h1>ACCESS DENIED</h1>
+        <p>SYSTEM OFFLINE - ERROR 503</p>
+    </div>
+
+    <div id="hacker-screen"></div>
+
+    <div id="federal-interface">
+        <div class="secret-stamp">CLASSIFIED</div>
+        <div class="header-top">
+            <h1>UNITED NATIONS SECURITY COUNCIL</h1>
+            <h2 style="color: var(--fed-blue);">SUBJECT: AGENT L (IDENTITY ENCRYPTED)</h2>
+            <p>PRIORITY: RED ALPHA | CLEARANCE: LEVEL 5+ | STATUS: OPERATIONAL</p>
+        </div>
+
+        <div class="folder-grid">
+            <div class="folder-item" onclick="showContent('bio')">01. السجل البيومتري</div>
+            <div class="folder-item" onclick="showContent('ops')">02. القدرات التكتيكية</div>
+            <div class="folder-item" onclick="showContent('history')">03. أرشيف العمليات</div>
+            <div class="folder-item folder-special" onclick="showContent('command')">04. انتشار القيادة 🌐</div>
+            <div class="folder-item folder-danger" onclick="showContent('threats')">05. سجل التهديدات ⚠</div>
+        </div>
+
+        <div id="command" class="content-display" style="border-color: var(--fed-blue);">
+            <h3 class="highlight">سجل الانتشار الجغرافي والقطاعي:</h3>
+            <p>لم يقتصر نفوذ العميل L على منطقة واحدة، بل امتد كقائد استراتيجي عبر <span class="highlight">مدن كبرى وقطاعات حيوية</span> متعددة، محققاً سيطرة كاملة في:</p>
+            <ul>
+                <li><span class="highlight">القيادة الإقليمية (المدن):</span> أشرف العميل L على تأسيس مراكز عمليات تقنية في أكثر من 5 مدن رئيسية، حيث قام بإعادة هيكلة المنظومات الدفاعية وتدريب النخبة البرمجية هناك.</li>
+                <li><span class="highlight">القطاعات السيادية:</span> تولى قيادة قطاعات حساسة تشمل (القطاع التقني العالي، قطاع أمن البيانات الضخمة، وقطاع الحلول اللوجستية المشفرة).</li>
+                <li><span class="highlight">إدارة الوحدات المتعددة:</span> القدرة على إدارة عمليات متزامنة في مواقع جغرافية مختلفة بفعالية مركزية مطلقة.</li>
+            </ul>
+            <p><strong>ملاحظة الملحق العسكري:</strong> "أينما وضع العميل L قدمه، تحولت الفوضى إلى نظام صارم."</p>
+        </div>
+
+        <div id="bio" class="content-display">
+            <h3 class="highlight">تقرير الملف الشخصي:</h3>
+            <p>العميل L هو الكيان المسؤول عن بناء المعايير الجديدة للتميز التقني. لا يعترف بالحدود البرمجية ويصنف كأحد أخطر العقول الاستراتيجية في الإدارة والقيادة.</p>
+        </div>
+
+        <div id="ops" class="content-display">
+            <h3 class="highlight">المستوى القتالي للقدرات:</h3>
+            <p>القيادة العابرة للقطاعات</p>
+            <div style="height:10px; background:#111; border:1px solid var(--fed-green); margin-bottom:15px;"><div style="height:100%; background:var(--fed-green); width:97%;"></div></div>
+            <p>التخطيط الحضري التقني</p>
+            <div style="height:10px; background:#111; border:1px solid var(--fed-green); margin-bottom:15px;"><div style="height:100%; background:var(--fed-green); width:94%;"></div></div>
+        </div>
+
+        <div id="history" class="content-display">
+            <h3 class="highlight">سجل العمليات الناجحة:</h3>
+            <p>> تأمين الاتصالات بين القطاعات الحيوية بنسبة نجاح 100%.</p>
+            <p>> إخماد "التمرد التقني" في الأنظمة القديمة وتحديثها بالكامل دون توقف العمل.</p>
+        </div>
+
+        <div id="threats" class="content-display" style="border-color: var(--danger-red);">
+            <h3 class="danger">تنبيه: سجل التهديدات</h3>
+            <p class="warning">العميل L هو الوحيد الذي استطاع الربط بين قطاعات مدن كاملة تحت شبكة موحدة في ظل تهديدات سيبرانية نشطة.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const logs = [
+            "SCANNING NETWORK...",
+            "LOCATION FOUND: MULTIPLE SECTORS IDENTIFIED",
+            "CONNECTING TO AGENT L COMMAND CENTER...",
+            "DECRYPTING CITY-LEVEL PROTOCOLS...",
+            "ACCESSING SECTOR RECORDS...",
+            "BYPASSING LOCKS...",
+            "WELCOME BACK, COMMANDER L."
+        ];
+
+        const fakeSite = document.getElementById('fake-site');
+        const hackerScreen = document.getElementById('hacker-screen');
+        const fedInterface = document.getElementById('federal-interface');
+
+        setTimeout(() => {
+            fakeSite.style.display = 'none';
+            hackerScreen.style.display = 'block';
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < logs.length) {
+                    const line = document.createElement('p');
+                    line.innerHTML = `> ${logs[i]}`;
+                    hackerScreen.appendChild(line);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        hackerScreen.style.display = 'none';
+                        fedInterface.style.display = 'block';
+                    }, 800);
+                }
+            }, 300);
+        }, 2500);
+
+        function showContent(id) {
+            document.querySelectorAll('.content-display').forEach(div => div.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</body>
+          </html>
+          
